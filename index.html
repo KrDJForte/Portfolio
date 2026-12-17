@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김동원 — 영상 편집자 · 콘텐츠 PD 포트폴리오</title>
+  <meta name="description" content="머릿속 기획을 눈앞의 영상으로 번역합니다. 영상 편집자 · 콘텐츠 PD 김동원의 웹 포트폴리오입니다." />
+
+  <!-- Pretendard Variable Web Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    /* Gmarket Sans Web Font */
+    @font-face {
+      font-family: 'GmarketSans';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'GmarketSans';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-subtle: #F7F8FA;
+      --bg-card: #FFFFFF;
+      --border-light: #E8EBEF;
+      --border-hover: #D0D7DE;
+      --text-primary: #111317;
+      --text-secondary: #4E5562;
+      --text-muted: #868E9B;
+      --accent-blue: #2563EB;
+      --accent-blue-soft: #EFF4FF;
+      --btn-dark: #111317;
+      --btn-dark-hover: #272B33;
+      --font-display: 'GmarketSans', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 12px rgba(17, 19, 23, 0.04);
+      --shadow-md: 0 12px 32px rgba(17, 19, 23, 0.07);
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      word-break: keep-all;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Reading Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-blue), #60A5FA);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Glass Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(232, 235, 239, 0.8);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--btn-dark);
+      color: #FFFFFF !important;
+      font-size: 0.85rem !important;
+      font-weight: 600 !important;
+      transition: transform 0.2s ease, background 0.2s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--btn-dark-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Container & Section Base */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 112px 0;
+      position: relative;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .section-eyebrow span.num {
+      color: var(--accent-blue);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* Scroll Reveal Animation (progressive enhancement: visible by default if JS disabled/delayed) */
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-ready .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding-top: 132px;
+      padding-bottom: 96px;
+      background: radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.05) 0%, rgba(255, 255, 255, 0) 48%);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .hero-badge .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.2rem, 5.2vw, 3.85rem);
+      line-height: 1.24;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    .hero-title .accent {
+      color: var(--accent-blue);
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      color: var(--text-secondary);
+      max-width: 620px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 64px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary {
+      background: var(--btn-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-dark-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(17, 19, 23, 0.14);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-color: var(--border-light);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-primary);
+      background: var(--bg-subtle);
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-light);
+      max-width: 720px;
+    }
+
+    .meta-item .label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .meta-item .value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ================= SECTION 01: PROFILE & WORK STYLE ================= */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-top: 40px;
+      align-items: stretch;
+    }
+
+    .profile-main-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .profile-card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
+      line-height: 1.4;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+    }
+
+    .profile-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .profile-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .profile-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--text-primary);
+    }
+
+    .profile-list li strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .style-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .style-card {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .style-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .style-card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .style-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+    }
+
+    .style-keyword {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .style-heading {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .style-desc {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ================= SECTION 02: TOOLS & WORKFLOW ================= */
+    .tools-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .tools-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tools-tags .tag-chip {
+      background: var(--bg-subtle);
+      padding: 9px 16px;
+      font-size: 0.88rem;
+    }
+
+    .tools-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .tool-row {
+      display: grid;
+      grid-template-columns: 38px 175px 1fr 42px;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .tool-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .icon-pr { background: #00005B; color: #9999FF; }
+    .icon-ae { background: #00005B; color: #9999FF; }
+    .icon-ps { background: #001E36; color: #31A8FF; }
+    .icon-ai { background: #330000; color: #FF9A00; }
+    .icon-gm { background: #FFFFFF; border: 1px solid var(--border-light); }
+
+    .tool-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .gauge-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .gauge-seg {
+      height: 10px;
+      border-radius: 999px;
+      background: #E2E6EC;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gauge-seg .fill {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gauge-seg.blue .fill { background: var(--accent-blue); }
+    .gauge-seg.dark .fill { background: var(--text-primary); }
+
+    .tools-card.animated .gauge-seg.active .fill {
+      transform: scaleX(1);
+    }
+
+    .tool-score {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= SECTION 03: SELECTED WORKS ================= */
+    .works-header {
+      margin-bottom: 56px;
+    }
+
+    .works-list {
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+      padding: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .work-item:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #111317;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      display: block;
+    }
+
+    .thumb-wrap:hover img {
+      transform: scale(1.045);
+    }
+
+    .thumb-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(17, 19, 23, 0.78);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .thumb-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 19, 23, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .thumb-wrap:hover .thumb-play-overlay {
+      opacity: 1;
+    }
+
+    .play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      transform: scale(0.92);
+      transition: transform 0.25s ease;
+    }
+
+    .thumb-wrap:hover .play-circle {
+      transform: scale(1);
+    }
+
+    .play-circle svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--text-primary);
+      margin-left: 3px;
+    }
+
+    .work-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .channel-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .channel-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .channel-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .channel-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .channel-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .work-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .work-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 24px;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .spec-key {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .spec-val {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .work-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .work-actions .btn {
+      padding: 11px 18px;
+      font-size: 0.88rem;
+      border-radius: 10px;
+    }
+
+    /* ================= SECTION 04: CONTACT ================= */
+    .contact-section {
+      text-align: center;
+      padding: 128px 0 96px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7F8FA 100%);
+    }
+
+    .contact-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-blue);
+      margin-bottom: 20px;
+    }
+
+    .contact-eyebrow::before,
+    .contact-eyebrow::after {
+      content: '';
+      width: 24px;
+      height: 1.5px;
+      background: var(--accent-blue);
+    }
+
+    .contact-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .contact-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+    }
+
+    .contact-cta-wrap {
+      margin-bottom: 28px;
+    }
+
+    .btn-contact-main {
+      padding: 16px 36px;
+      font-size: 1rem;
+      border-radius: 14px;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--accent-blue);
+    }
+
+    .pill-divider {
+      color: var(--border-hover);
+      user-select: none;
+    }
+
+    .copy-hint {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #F7F8FA;
+      border-top: 1px solid var(--border-light);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(17, 19, 23, 0.92);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1200;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .profile-grid,
+      .tools-layout,
+      .work-item {
+        grid-template-columns: 1fr;
+      }
+
+      .tools-layout {
+        gap: 32px;
+      }
+
+      .work-item {
+        gap: 28px;
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      section {
+        padding: 80px 0;
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 112px;
+        padding-bottom: 72px;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .profile-main-card,
+      .style-card,
+      .tools-card {
+        padding: 24px;
+      }
+
+      .tool-row {
+        grid-template-columns: 34px 1fr 38px;
+        row-gap: 10px;
+      }
+
+      .gauge-track {
+        grid-column: 1 / -1;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reading Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="nav-dot"></span>
+        KIM DONGWON
+      </a>
+      <nav class="nav-links">
+        <a href="#profile">Work Style</a>
+        <a href="#tools">Tools</a>
+        <a href="#works">Selected Works</a>
+        <a href="#contact" class="nav-cta">채용 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-badge reveal">
+        <span class="pulse"></span>
+        VIDEO EDITOR &amp; CONTENT PD PORTFOLIO
+      </div>
+      <h1 class="hero-title reveal reveal-delay-1">
+        머릿속 기획을<br />
+        <span class="accent">눈앞의 영상</span>으로 번역합니다.
+      </h1>
+      <p class="hero-desc reveal reveal-delay-2">
+        기획·대본 작성부터 고속 컷편집, 모션 자막, 썸네일 디자인, 채널 업로드 및 저작권 관리까지.<br />
+        실무에 바로 투입 가능한 1인 제작 파이프라인 영상 편집자 <strong>김동원</strong>입니다.
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="#works" class="btn btn-primary">대표 작업물 보기 ↓</a>
+        <a href="#contact" class="btn btn-outline">채용 문의하기 ↗</a>
+      </div>
+
+      <div class="hero-meta reveal reveal-delay-3">
+        <div class="meta-item">
+          <div class="label">ROLE</div>
+          <div class="value">영상 편집자 · 콘텐츠 PD</div>
+        </div>
+        <div class="meta-item">
+          <div class="label">SPECIALTY</div>
+          <div class="value">정보·지식 / 스토리텔링 / 스트리밍</div>
+        </div>
+        <div class="meta-item">
+          <div class="label">WORKFLOW</div>
+          <div class="value">기획~업로드 1인 완결</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. Profile & Work Style -->
+  <section id="profile">
+    <div class="container">
+      <div class="section-eyebrow reveal"><span class="num">01</span> · PROFILE &amp; WORK STYLE</div>
+      <h2 class="section-title reveal">저는 이렇게 일합니다</h2>
+      <p class="section-subtitle reveal">면접관님의 시간은 소중하니까요 — 핵심부터 요약했습니다.</p>
+
+      <div class="profile-grid">
+        <!-- Left Summary Card -->
+        <div class="profile-main-card reveal">
+          <div>
+            <h3 class="profile-card-title">
+              실무에 바로 투입 가능한<br />영상 편집자 · 콘텐츠 PD입니다.
+            </h3>
+            <ul class="profile-list">
+              <li><strong>주요 경력:</strong> 유튜브 채널 총괄 및 1인 콘텐츠 제작 파이프라인 운영</li>
+              <li><strong>담당 공정:</strong> 기획·대본 작성 / 컷편집·모션 자막 / 썸네일 제작 / 채널 업로드 및 저작권 관리</li>
+              <li><strong>검증된 장르:</strong> 정보·지식(알쓸코잡), 스토리텔링(기괴한창작소), 스트리밍 아카이브(엉토리지)</li>
+            </ul>
+          </div>
+          <div class="tag-group">
+            <span class="tag-chip">영상 편집자</span>
+            <span class="tag-chip">콘텐츠 PD</span>
+            <span class="tag-chip">1인 제작 파이프라인</span>
+          </div>
+        </div>
+
+        <!-- Right 2 Cards -->
+        <div class="style-stack">
+          <div class="style-card reveal reveal-delay-1">
+            <div class="style-card-top">
+              <span class="style-label">TEMPO &amp; DEADLINE</span>
+              <span class="style-keyword">On-Time</span>
+            </div>
+            <h4 class="style-heading">늘어질 틈 없는 템포, 밀리지 않는 마감</h4>
+            <p class="style-desc">
+              지루한 구간은 과감히 쳐내고, 손에 익은 워크플로우로 데일리 업로드 일정도 여유 있게 맞춥니다.
+            </p>
+          </div>
+
+          <div class="style-card reveal reveal-delay-2">
+            <div class="style-card-top">
+              <span class="style-label">TONE &amp; SENSE</span>
+              <span class="style-keyword">In-Sync</span>
+            </div>
+            <h4 class="style-heading">긴 설명 없이도 통하는 작업 센스</h4>
+            <p class="style-desc">
+              초 단위로 수정 지시를 적지 않으셔도 됩니다. 기존 영상만 봐도 채널 특유의 톤앤매너를 파악해 바로 녹여냅니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Tools & Workflow -->
+  <section id="tools">
+    <div class="container">
+      <div class="tools-layout">
+        <div class="reveal">
+          <div class="section-eyebrow"><span class="num">02</span> · TOOLS &amp; WORKFLOW</div>
+          <h2 class="section-title">이런 도구를 다룹니다</h2>
+          <p class="section-subtitle">
+            기획부터 최종 업로드까지<br />
+            손에 익은 툴로 막힘없이 작업합니다.
+          </p>
+          <div class="tools-tags">
+            <span class="tag-chip">고속 컷편집</span>
+            <span class="tag-chip">모션 자막</span>
+            <span class="tag-chip">썸네일 디자인</span>
+            <span class="tag-chip">AI 워크플로우 최적화</span>
+          </div>
+        </div>
+
+        <div class="tools-card reveal reveal-delay-1" id="toolsCard">
+          <!-- Premiere Pro -->
+          <div class="tool-row" data-level="4" data-color="blue">
+            <div class="tool-icon icon-pr">Pr</div>
+            <div class="tool-name">Adobe Premiere Pro</div>
+            <div class="gauge-track">
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg"><span class="fill"></span></div>
+            </div>
+            <div class="tool-score">4 / 5</div>
+          </div>
+
+          <!-- After Effects -->
+          <div class="tool-row" data-level="3" data-color="dark">
+            <div class="tool-icon icon-ae">Ae</div>
+            <div class="tool-name">Adobe After Effects</div>
+            <div class="gauge-track">
+              <div class="gauge-seg dark active"><span class="fill"></span></div>
+              <div class="gauge-seg dark active"><span class="fill"></span></div>
+              <div class="gauge-seg dark active"><span class="fill"></span></div>
+              <div class="gauge-seg"><span class="fill"></span></div>
+              <div class="gauge-seg"><span class="fill"></span></div>
+            </div>
+            <div class="tool-score">3 / 5</div>
+          </div>
+
+          <!-- Photoshop -->
+          <div class="tool-row" data-level="4" data-color="blue">
+            <div class="tool-icon icon-ps">Ps</div>
+            <div class="tool-name">Adobe Photoshop</div>
+            <div class="gauge-track">
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg"><span class="fill"></span></div>
+            </div>
+            <div class="tool-score">4 / 5</div>
+          </div>
+
+          <!-- Illustrator -->
+          <div class="tool-row" data-level="2" data-color="dark">
+            <div class="tool-icon icon-ai">Ai</div>
+            <div class="tool-name">Adobe Illustrator</div>
+            <div class="gauge-track">
+              <div class="gauge-seg dark active"><span class="fill"></span></div>
+              <div class="gauge-seg dark active"><span class="fill"></span></div>
+              <div class="gauge-seg"><span class="fill"></span></div>
+              <div class="gauge-seg"><span class="fill"></span></div>
+              <div class="gauge-seg"><span class="fill"></span></div>
+            </div>
+            <div class="tool-score">2 / 5</div>
+          </div>
+
+          <!-- Google Gemini AI -->
+          <div class="tool-row" data-level="4" data-color="blue">
+            <div class="tool-icon icon-gm" aria-label="Google Gemini AI">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#geminiGrad)"/>
+                <defs>
+                  <linearGradient id="geminiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4285F4"/>
+                    <stop offset="0.5" stop-color="#9B72CB"/>
+                    <stop offset="1" stop-color="#D96570"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="tool-name">Google Gemini AI</div>
+            <div class="gauge-track">
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg blue active"><span class="fill"></span></div>
+              <div class="gauge-seg"><span class="fill"></span></div>
+            </div>
+            <div class="tool-score">4 / 5</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Selected Works -->
+  <section id="works">
+    <div class="container">
+      <div class="works-header reveal">
+        <div class="section-eyebrow"><span class="num">03</span> · SELECTED WORKS</div>
+        <h2 class="section-title">대표 채널 및 작업물</h2>
+        <p class="section-subtitle">각 장르별 타깃 시청자에 맞춰 기획·편집·채널 운영까지 직접 수행한 프로젝트입니다.</p>
+      </div>
+
+      <div class="works-list">
+        <!-- Project 01: 알쓸코잡 -->
+        <article class="work-item reveal">
+          <a href="https://youtu.be/lubGd1VzELo?si=Si75wk4Wf4ixZQ1y" target="_blank" rel="noopener noreferrer" class="thumb-wrap">
+            <span class="thumb-badge">기여도 100% · 1인 총괄</span>
+            <img
+              src="https://img.youtube.com/vi/lubGd1VzELo/maxresdefault.jpg"
+              onerror="this.onerror=null; this.src='https://img.youtube.com/vi/lubGd1VzELo/hqdefault.jpg';"
+              alt="알쓸코잡 대표 영상 썸네일"
+            />
+            <div class="thumb-play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </a>
+
+          <div class="work-info">
+            <div class="channel-label">CHANNEL 01 · 정보/지식 콘텐츠</div>
+            <div class="channel-head">
+              <div class="channel-logo">
+                <img src="알쓸코잡 로고.jpg" alt="알쓸코잡 로고" onerror="this.style.display='none'; this.parentElement.textContent='알';" />
+              </div>
+              <h3 class="channel-name">알쓸코잡</h3>
+            </div>
+            <p class="work-desc">
+              기획 및 대본 작성부터 AI 보이스(TTS) 디렉팅, 시각 자료 화면 구성, 몰입형 BGM 선곡, 썸네일 디자인까지 전 공정을 1인으로 완결한 프로젝트입니다.
+            </p>
+            <div class="work-specs">
+              <div class="spec-row">
+                <span class="spec-key">담당 범위</span>
+                <span class="spec-val">1인 총괄 제작 (기여도 100%)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">주요 업무</span>
+                <span class="spec-val">대본 작성 · TTS 디렉팅 · 화면 구성 · BGM 선정 · 썸네일 제작</span>
+              </div>
+            </div>
+            <div class="work-actions">
+              <a href="https://youtu.be/lubGd1VzELo?si=Si75wk4Wf4ixZQ1y" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                대표 영상 바로가기 ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02: 기괴한창작소 -->
+        <article class="work-item reveal">
+          <a href="https://youtu.be/zw0Jkch5X28?si=lx7cM-wsEMvGYxM1" target="_blank" rel="noopener noreferrer" class="thumb-wrap">
+            <span class="thumb-badge">스토리텔링 · 사운드 연출</span>
+            <img
+              src="https://img.youtube.com/vi/zw0Jkch5X28/maxresdefault.jpg"
+              onerror="this.onerror=null; this.src='https://img.youtube.com/vi/zw0Jkch5X28/hqdefault.jpg';"
+              alt="기괴한창작소 대표 영상 썸네일"
+            />
+            <div class="thumb-play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </a>
+
+          <div class="work-info">
+            <div class="channel-label">CHANNEL 02 · 스토리텔링 연출</div>
+            <div class="channel-head">
+              <div class="channel-logo">
+                <img src="기괴한 창작소 로고.jpg" alt="기괴한창작소 로고" onerror="this.style.display='none'; this.parentElement.textContent='기';" />
+              </div>
+              <h3 class="channel-name">기괴한창작소</h3>
+            </div>
+            <p class="work-desc">
+              시청자의 시선을 붙잡는 초반 훅 설계와 긴장감을 살리는 사운드 디자인, 분위기 중심의 시각 구성을 통해 높은 몰입도를 구현했습니다.
+            </p>
+            <div class="work-specs">
+              <div class="spec-row">
+                <span class="spec-key">핵심 포인트</span>
+                <span class="spec-val">몰입감 높은 스토리텔링 &amp; 사운드 연출</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">주요 업무</span>
+                <span class="spec-val">스토리텔링 기획 · 분위기 연출 · 사운드 디자인 · 썸네일 제작</span>
+              </div>
+            </div>
+            <div class="work-actions">
+              <a href="https://youtu.be/zw0Jkch5X28?si=lx7cM-wsEMvGYxM1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                대표 영상 바로가기 ↗
+              </a>
+              <a href="https://www.youtube.com/@grotesquecreationcenter" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                채널 바로가기 ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03: 엉토리지 -->
+        <article class="work-item reveal">
+          <a href="https://youtu.be/kwD4gY8dQVc?si=jbJsx0p7mdpnRMfZ" target="_blank" rel="noopener noreferrer" class="thumb-wrap">
+            <span class="thumb-badge">채널 운영 총괄</span>
+            <img
+              src="https://img.youtube.com/vi/kwD4gY8dQVc/maxresdefault.jpg"
+              onerror="this.onerror=null; this.src='https://img.youtube.com/vi/kwD4gY8dQVc/hqdefault.jpg';"
+              alt="엉토리지 대표 영상 썸네일"
+            />
+            <div class="thumb-play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </a>
+
+          <div class="work-info">
+            <div class="channel-label">CHANNEL 03 · 스트리밍 아카이브</div>
+            <div class="channel-head">
+              <div class="channel-logo">
+                <img src="엉토리지 로고.jpg" alt="엉토리지 로고" onerror="this.style.display='none'; this.parentElement.textContent='엉';" />
+              </div>
+              <h3 class="channel-name">엉토리지</h3>
+            </div>
+            <p class="work-desc">
+              장시간 라이브 녹화본에서 핵심 구간을 선별하고 저작권 사전 검수, 오디오 볼륨 평준화, 썸네일 제작 및 최종 업로드까지 채널 운영 전반을 전담했습니다.
+            </p>
+            <div class="work-specs">
+              <div class="spec-row">
+                <span class="spec-key">담당 역할</span>
+                <span class="spec-val">채널 운영 총괄 · 아카이브 편집</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">주요 업무</span>
+                <span class="spec-val">하이라이트 선별 · 저작권 검수 · 오디오 평준화 · 업로드 관리</span>
+              </div>
+            </div>
+            <div class="work-actions">
+              <a href="https://youtu.be/kwD4gY8dQVc?si=jbJsx0p7mdpnRMfZ" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                대표 영상 바로가기 ↗
+              </a>
+              <a href="https://www.youtube.com/@%EC%97%89%ED%86%A0%EB%A6%AC%ED%92%80%EC%98%81%EC%83%81" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                채널 바로가기 ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Contact -->
+  <section class="contact-section" id="contact">
+    <div class="container reveal">
+      <div class="contact-eyebrow">READY TO COLLABORATE</div>
+      <h2 class="contact-title">다음 영상, 저와 함께 시작해 보시겠어요?</h2>
+      <p class="contact-desc">채널에 딱 맞는 호흡과 완성도로 편집 고민을 덜어드립니다.</p>
+
+      <div class="contact-cta-wrap">
+        <button type="button" class="btn btn-primary btn-contact-main" id="inquiryBtn">
+          채용 문의하기 ↗
+        </button>
+      </div>
+
+      <div class="contact-pill">
+        <button type="button" class="copy-btn" data-copy="010-6847-7274" title="클릭해서 전화번호 복사">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          010-6847-7274
+        </button>
+        <span class="pill-divider">·</span>
+        <button type="button" class="copy-btn" data-copy="krdjforte@naver.com" title="클릭해서 이메일 복사">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          krdjforte@naver.com
+        </button>
+      </div>
+      <div class="copy-hint">번호 또는 이메일을 클릭하면 클립보드에 바로 복사됩니다.</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>KIM DONGWON — VIDEO EDITOR PORTFOLIO</div>
+      <div>© 2026 KIM DONGWON. ALL RIGHTS RESERVED.</div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">클립보드에 복사되었습니다.</div>
+
+  <script>
+    // Enable progressive reveal animations safely
+    document.documentElement.classList.add('js-ready');
+
+    // 1. Reading Progress Bar
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${progress}%`;
+    }, { passive: true });
+
+    // 2. Scroll Reveal Observer
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('visible'));
+    }
+
+    // 3. Tool Gauge Stagger Animation
+    const toolsCard = document.getElementById('toolsCard');
+    if (toolsCard) {
+      if ('IntersectionObserver' in window) {
+        const gaugeObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const rows = toolsCard.querySelectorAll('.tool-row');
+              rows.forEach((row, rowIdx) => {
+                const activeSegs = row.querySelectorAll('.gauge-seg.active .fill');
+                activeSegs.forEach((fill, segIdx) => {
+                  fill.style.transitionDelay = `${rowIdx * 90 + segIdx * 75}ms`;
+                });
+              });
+              toolsCard.classList.add('animated');
+              gaugeObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+
+        gaugeObserver.observe(toolsCard);
+      } else {
+        toolsCard.classList.add('animated');
+      }
+    }
+
+    // 4. Active Nav Link Highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach((sec) => {
+        const top = sec.offsetTop - 140;
+        if (window.scrollY >= top) current = sec.getAttribute('id');
+      });
+      navLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    }, { passive: true });
+
+    // 5. Device-Responsive Inquiry Button (Mobile: SMS / PC: Email)
+    const inquiryBtn = document.getElementById('inquiryBtn');
+    if (inquiryBtn) {
+      inquiryBtn.addEventListener('click', () => {
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile) {
+          const msg = encodeURIComponent('안녕하세요, 포트폴리오 보고 연락드립니다. 김동원님 맞으신가요?');
+          const separator = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
+          window.location.href = `sms:010-6847-7274${separator}body=${msg}`;
+        } else {
+          const subject = encodeURIComponent('[채용 문의] 영상 편집자 포트폴리오 보고 연락드립니다.');
+          const body = encodeURIComponent('안녕하세요, 포트폴리오를 보고 연락드립니다.\n\n[문의 내용]\n');
+          window.location.href = `mailto:krdjforte@naver.com?subject=${subject}&body=${body}`;
+        }
+      });
+    }
+
+    // 6. Click-to-Copy + Toast
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`${text} 복사 완료`);
+        } catch {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          showToast(`${text} 복사 완료`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
